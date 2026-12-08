@@ -1,0 +1,56 @@
+import { cookies } from "next/headers";
+import { CashOwedHeadline } from "@/components/CashOwed";
+import { StatusBadge } from "@/components/StatusBadge";
+import { todayKey } from "@/lib/dates";
+import { getDayView, getUser } from "@/lib/evaluate";
+import { getLedger } from "@/lib/ledger";
+import { DISPLAY_NAME, USER_IDS } from "@/lib/users";
+import { chooseUser } from "./[user]/actions";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const today = todayKey();
+  const who = (await cookies()).get("who")?.value;
+  const [{ balance }, cards] = await Promise.all([
+    getLedger(0),
+    Promise.all(
+      USER_IDS.map(async (id) => {
+        const user = await getUser(id);
+        const view = await getDayView(user, today);
+        return { id, setup: !!user.setupCompletedAt, status: view.status };
+      }),
+    ),
+  ]);
+
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-10 px-4 py-12">
+      <div className="text-center">
+        <h1 className="text-5xl font-black tracking-tight sm:text-6xl">Chud Checker</h1>
+        <p className="mt-3 text-zinc-400">Commit daily. LeetCode every 2 days. 10k steps. Or pay up.</p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {cards.map((c) => (
+          <form key={c.id} action={chooseUser.bind(null, c.id)}>
+            <button
+              className={`group w-full rounded-3xl border bg-zinc-900/60 p-8 text-left transition hover:-translate-y-0.5 hover:border-zinc-500 ${
+                who === c.id ? "border-zinc-600" : "border-zinc-800"
+              }`}
+            >
+              <div className="text-3xl font-bold">{DISPLAY_NAME[c.id].toLowerCase()}</div>
+              <div className="mt-4">
+                {c.setup ? <StatusBadge status={c.status} /> : <span className="text-sm text-zinc-500">Needs setup →</span>}
+              </div>
+              {who === c.id && <div className="mt-3 text-xs text-zinc-500">last used here</div>}
+            </button>
+          </form>
+        ))}
+      </div>
+
+      <div className="text-center text-xl font-semibold text-zinc-300">
+        <CashOwedHeadline balance={balance} />
+      </div>
+    </main>
+  );
+}
