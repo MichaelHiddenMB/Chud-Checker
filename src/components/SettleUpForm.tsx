@@ -8,6 +8,10 @@ export function SettleUpForm({ defaultFrom, defaultDollars }: { defaultFrom: str
   return (
     <details className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
       <summary className="cursor-pointer select-none font-medium text-zinc-200">💸 Settle up</summary>
+      <p className="mt-2 text-sm text-zinc-400">
+        Paid someone back (Venmo, cash, etc.)? Record it here and it comes off the balance. This doesn&apos;t send any
+        money, it just keeps the tally honest.
+      </p>
       <form action={action} className="mt-3 grid gap-3 sm:grid-cols-[auto_8rem_1fr_auto] sm:items-end">
         <label className="block text-sm">
           <span className="text-zinc-400">Who paid</span>
