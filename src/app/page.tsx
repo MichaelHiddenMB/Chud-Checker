@@ -28,7 +28,7 @@ export default async function Home() {
       <div className="text-center">
         <h1 className="text-5xl font-black tracking-tight sm:text-6xl">Chud Checker</h1>
         <p className="mx-auto mt-3 max-w-md text-zinc-400">
-          Every day: 1 GitHub commit, 10,000 steps, and a LeetCode problem at least every 2 days. Miss one and you owe
+          Every day: 1 GitHub commit, 10,000 steps, 1 Overwatch ranked game, and a LeetCode problem at least every 2 days. Miss one and you owe
           the other person $1.
         </p>
         <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-zinc-500">Who are you?</p>

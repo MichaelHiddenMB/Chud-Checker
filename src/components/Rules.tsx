@@ -6,15 +6,14 @@ export function Rules() {
       </summary>
       <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-zinc-300 marker:text-zinc-500">
         <li>
-          <b>Every day you need all three:</b> at least 1 GitHub commit, at least 10,000 steps, and a solved LeetCode
-          problem within the last 2 days (today or yesterday).
+          <b>Every day you need all four:</b> at least 1 GitHub commit, at least 10,000 steps, at least 1 Overwatch
+          ranked game, and a solved LeetCode problem within the last 2 days (today or yesterday).
         </li>
         <li>
-          <b>GitHub and LeetCode are checked automatically.</b> Steps you type in yourself. Overwatch ranked games are
-          just for tracking and don&apos;t count toward anything.
+          <b>GitHub and LeetCode are checked automatically.</b> Steps and Overwatch ranked games you type in yourself.
         </li>
         <li>
-          <b>Miss any of the three and it&apos;s a chud day:</b> you owe the other person $1.
+          <b>Miss any of the four and it&apos;s a chud day:</b> you owe the other person $1.
         </li>
         <li>
           <b>Days are judged on Eastern time and lock in the next morning (~6am).</b> Until then you can still enter

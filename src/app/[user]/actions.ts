@@ -109,6 +109,7 @@ export async function saveDailyEntry(
     githubCommits: existing?.githubCommits ?? null,
     leetcodeOk: existing?.leetcodeOk ?? null,
     steps,
+    owRankedGames: ow,
   };
   await upsertLog(userId, day, { steps, owRankedGames: ow, passed: computePassed(merged) });
   revalidatePath("/", "layout");

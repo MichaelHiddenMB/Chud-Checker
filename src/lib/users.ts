@@ -15,4 +15,5 @@ export const DISPLAY_NAME: Record<UserId, string> = {
 };
 
 export const STEP_GOAL = 10_000;
+export const OW_GOAL = 1;
 export const CHUD_FINE_CENTS = 100;

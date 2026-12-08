@@ -1,6 +1,6 @@
 import type { DailyLog } from "@/db/schema";
 import { addDays, APP_TZ, dayKeyOf, formatDay } from "@/lib/dates";
-import { STEP_GOAL } from "@/lib/users";
+import { OW_GOAL, STEP_GOAL } from "@/lib/users";
 
 type Mark = "ok" | "wait" | "fail";
 
@@ -13,15 +13,15 @@ function Row({
   rule,
   children,
 }: {
-  mark: Mark | "info";
+  mark: Mark;
   label: string;
   rule: string;
   children: React.ReactNode;
 }) {
   return (
     <li className="flex items-start gap-3 py-3">
-      <span className="text-lg leading-6" title={mark === "info" ? undefined : MARK_TITLE[mark]}>
-        {mark === "info" ? "🎮" : MARK_ICON[mark]}
+      <span className="text-lg leading-6" title={MARK_TITLE[mark]}>
+        {MARK_ICON[mark]}
       </span>
       <div className="min-w-0 flex-1">
         <div className="font-medium text-zinc-100">{label}</div>
@@ -104,10 +104,16 @@ export function Checklist({ row, day, today }: { row: DailyLog | undefined; day:
         </div>
       </Row>
 
-      <Row mark="info" label="Overwatch ranked games" rule="Just tracked, not a goal · entered by hand">
+      <Row
+        mark={(row?.owRankedGames ?? 0) >= OW_GOAL ? "ok" : miss}
+        label="Overwatch ranked"
+        rule="At least 1 ranked game every day · entered by hand"
+      >
         {row?.owRankedGames == null
           ? "Not entered yet."
-          : `${row.owRankedGames} game${row.owRankedGames === 1 ? "" : "s"}.`}
+          : row.owRankedGames >= OW_GOAL
+            ? `${row.owRankedGames} game${row.owRankedGames === 1 ? "" : "s"}. Goal hit.`
+            : "0 games so far."}
       </Row>
     </ul>
   );
