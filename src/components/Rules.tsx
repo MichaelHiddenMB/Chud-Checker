@@ -1,3 +1,6 @@
+import { formatDay } from "@/lib/dates";
+import { TALLY_START } from "@/lib/users";
+
 export function Rules() {
   return (
     <details open className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
@@ -18,6 +21,9 @@ export function Rules() {
         <li>
           <b>Days are judged on Eastern time and lock in the next morning (~6am).</b> Until then you can still enter
           yesterday&apos;s steps. Once a day locks in, it&apos;s final.
+        </li>
+        <li>
+          <b>The tally starts {formatDay(TALLY_START)}.</b> Nothing before then counts toward chud days or money.
         </li>
       </ol>
     </details>

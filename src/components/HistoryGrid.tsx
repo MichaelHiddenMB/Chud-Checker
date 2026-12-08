@@ -1,6 +1,7 @@
 import type { DailyLog } from "@/db/schema";
 import { statusOf, type DayStatus } from "@/lib/evaluate";
 import { formatDay } from "@/lib/dates";
+import { TALLY_START } from "@/lib/users";
 
 const COLOR: Record<DayStatus, string> = {
   pass: "bg-emerald-500",
@@ -17,7 +18,7 @@ const LEGEND: { status: DayStatus; label: string; help: string }[] = [
     label: "Not final yet",
     help: "Goals not all done yet and the day isn't locked in. This is usually today, or yesterday before the ~6am lock-in. If GitHub/LeetCode couldn't be reached, it stays this color and gets retried the next morning.",
   },
-  { status: "untracked", label: "Not tracked", help: "Before setup. Tracking starts the day after you finish setup." },
+  { status: "untracked", label: "Not tracked", help: `Before the tally started (${formatDay(TALLY_START)}, or the day after setup if later).` },
 ];
 
 const LABEL = Object.fromEntries(LEGEND.map((l) => [l.status, l.label])) as Record<DayStatus, string>;

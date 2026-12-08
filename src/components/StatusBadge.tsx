@@ -1,4 +1,6 @@
+import { formatDay } from "@/lib/dates";
 import type { DayStatus } from "@/lib/evaluate";
+import { TALLY_START } from "@/lib/users";
 
 const DOT: Record<DayStatus, string> = {
   pass: "bg-emerald-400",
@@ -24,9 +26,9 @@ const STYLES: Record<DayStatus, { label: string; cls: string; explain: string }>
     explain: "A goal was missed and the day is locked in. That's $1 owed.",
   },
   untracked: {
-    label: "Starts tomorrow",
+    label: "Not counting yet",
     cls: "bg-zinc-500/15 text-zinc-300 ring-zinc-500/30",
-    explain: "Tracking starts the day after setup, so nothing today counts. Use it as a practice run.",
+    explain: `The tally starts ${formatDay(TALLY_START)} (or the day after you finish setup, if that's later). Nothing today counts, so use it as a practice run.`,
   },
 };
 

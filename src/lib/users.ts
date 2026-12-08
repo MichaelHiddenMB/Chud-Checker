@@ -17,3 +17,6 @@ export const DISPLAY_NAME: Record<UserId, string> = {
 export const STEP_GOAL = 10_000;
 export const OW_GOAL = 1;
 export const CHUD_FINE_CENTS = 100;
+
+/** Nothing counts (no chud days, no fines) before this day. */
+export const TALLY_START = "2026-12-21";

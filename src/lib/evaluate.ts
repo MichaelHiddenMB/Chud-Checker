@@ -4,7 +4,7 @@ import type { DailyLog, User } from "@/db/schema";
 import { addDays, dayBounds, dayKeyOf, dayRange, todayKey } from "./dates";
 import { getCommitCount } from "./github";
 import { getRecentAcceptedTimes, leetcodeStatusForDay } from "./leetcode";
-import { OW_GOAL, STEP_GOAL, type UserId } from "./users";
+import { OW_GOAL, STEP_GOAL, TALLY_START, type UserId } from "./users";
 
 export type DayStatus = "pass" | "pending" | "chud" | "untracked";
 
@@ -25,9 +25,11 @@ export function statusOf(row: DailyLog | undefined): DayStatus {
   return computePassed(row) ? "pass" : "pending";
 }
 
-/** Tracking (and fines) start the day after setup is completed. */
+/** Tracking (and fines) start on TALLY_START, or the day after setup if that's later. */
 export function trackingStartDay(user: User): string | null {
-  return user.setupCompletedAt ? addDays(dayKeyOf(user.setupCompletedAt), 1) : null;
+  if (!user.setupCompletedAt) return null;
+  const dayAfterSetup = addDays(dayKeyOf(user.setupCompletedAt), 1);
+  return dayAfterSetup > TALLY_START ? dayAfterSetup : TALLY_START;
 }
 
 export async function getUser(id: UserId): Promise<User> {

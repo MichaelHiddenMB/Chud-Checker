@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { addDays, dayBounds, dayKeyOf, dayRange } from "@/lib/dates";
-import { computePassed, statusOf } from "@/lib/evaluate";
+import { computePassed, statusOf, trackingStartDay } from "@/lib/evaluate";
 import { leetcodeStatusForDay } from "@/lib/leetcode";
 import { computeBalance, describeBalance, formatCents } from "@/lib/ledger";
 import { streaks } from "@/lib/stats";
-import type { DailyLog } from "@/db/schema";
+import type { DailyLog, User } from "@/db/schema";
 
 describe("dates (America/New_York)", () => {
   it("normal day bounds are 24h at -5h in winter", () => {
@@ -131,5 +131,21 @@ describe("streaks", () => {
   });
   it("a gap breaks the streak", () => {
     expect(streaks([r("2026-12-01", true), r("2026-12-03", true)])).toEqual({ current: 1, longest: 1 });
+  });
+});
+
+describe("tally start", () => {
+  const user = (setupCompletedAt: Date | null) => ({ setupCompletedAt }) as User;
+  it("nothing counts before Dec 21 even if set up earlier", () => {
+    expect(trackingStartDay(user(new Date("2026-12-07T20:00:00-05:00")))).toBe("2026-12-21");
+  });
+  it("setup on Dec 20 still starts Dec 21", () => {
+    expect(trackingStartDay(user(new Date("2026-12-20T23:00:00-05:00")))).toBe("2026-12-21");
+  });
+  it("setup after Dec 21 starts the next day", () => {
+    expect(trackingStartDay(user(new Date("2026-12-25T10:00:00-05:00")))).toBe("2026-12-26");
+  });
+  it("no setup means no tracking", () => {
+    expect(trackingStartDay(user(null))).toBeNull();
   });
 });

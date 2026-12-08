@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Card } from "@/components/Card";
 import { SetupForm } from "@/components/SetupForm";
 import { getUser } from "@/lib/evaluate";
-import { DISPLAY_NAME, isUserId } from "@/lib/users";
+import { formatDay } from "@/lib/dates";
+import { DISPLAY_NAME, isUserId, TALLY_START } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,8 @@ export default async function SetupPage({ params }: { params: Promise<{ user: st
           {user.setupCompletedAt ? "Edit setup" : `Welcome, ${DISPLAY_NAME[id]}`}
         </h1>
         <p className="mt-2 text-zinc-400">
-          Link your accounts so we can check your daily commit and your LeetCode every two days. Tracking (and the $1
-          fines) start the day after you finish setup.
+          Link your accounts so we can check your daily commit and your LeetCode every two days. Tracking (and the $1 fines) start on {formatDay(TALLY_START)}, or the day after you finish setup if that&apos;s
+          later.
         </p>
       </div>
       <Card>

@@ -12,7 +12,7 @@ Missing any goal makes it a **chud day**, and that person owes the other **$1**.
 ## How it works
 
 - Pick a name on the home page. The first visit runs setup, where you link your GitHub and LeetCode usernames.
-- Tracking and fines start the day **after** setup.
+- Tracking and fines start on **Dec 21, 2026** (`TALLY_START` in `src/lib/users.ts`), or the day after setup if that's later.
 - Today's GitHub and LeetCode status refreshes live (at most every 5 minutes, or press ↻ Recheck).
 - You can enter steps and OW games for today, or for yesterday until it gets locked.
 - A Vercel Cron job (`vercel.json`, 10:00 UTC ≈ 5–6am ET) hits `/api/cron/daily`. That job locks in every open day before today.
