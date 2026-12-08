@@ -19,7 +19,7 @@ export function streaks(rows: Pick<DailyLog, "date" | "finalized" | "passed">[])
   return { current: run, longest };
 }
 
-export async function getUserStats(userId: UserId, today: string) {
+export async function getUserStats(userId: UserId) {
   const db = await getDb();
   const rows = await db
     .select()
@@ -27,15 +27,10 @@ export async function getUserStats(userId: UserId, today: string) {
     .where(eq(schema.dailyLogs.userId, userId))
     .orderBy(asc(schema.dailyLogs.date));
 
-  const weekStart = addDays(today, -6);
-  let owWeek = 0;
-  let owAll = 0;
   let chudDays = 0;
   for (const r of rows) {
-    owAll += r.owRankedGames ?? 0;
-    if (r.date >= weekStart && r.date <= today) owWeek += r.owRankedGames ?? 0;
     if (r.finalized && !r.passed) chudDays += 1;
   }
   const byDate = new Map(rows.map((r) => [r.date, r]));
-  return { byDate, streak: streaks(rows), owWeek, owAll, chudDays };
+  return { byDate, streak: streaks(rows), chudDays };
 }

@@ -6,7 +6,7 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Chud Checker",
-  description: "Commit daily. LeetCode every 2 days. 10k steps. 1 OW ranked game. Or pay up.",
+  description: "Commit daily. LeetCode every 2 days. 10k steps. Or pay up.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

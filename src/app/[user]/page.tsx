@@ -31,15 +31,15 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
     getDayView(other, today),
     getLog(id, yesterday),
     getLedger(15),
-    getUserStats(id, today),
-    getUserStats(otherId, today),
+    getUserStats(id),
+    getUserStats(otherId),
   ]);
 
   const entryDays: EntryDay[] = [
-    { key: today, label: "Today", steps: mine.row?.steps ?? null, ow: mine.row?.owRankedGames ?? null },
+    { key: today, label: "Today", steps: mine.row?.steps ?? null },
   ];
   if (!yRow?.finalized) {
-    entryDays.push({ key: yesterday, label: "Yesterday", steps: yRow?.steps ?? null, ow: yRow?.owRankedGames ?? null });
+    entryDays.push({ key: yesterday, label: "Yesterday", steps: yRow?.steps ?? null });
   }
 
   const historyDays = dayRange(addDays(today, -29), today);
@@ -102,8 +102,6 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
               ["Clean days in a row", myStats.streak.current, theirStats.streak.current],
               ["Best clean streak", myStats.streak.longest, theirStats.streak.longest],
               ["Total chud days", myStats.chudDays, theirStats.chudDays],
-              ["OW ranked games, last 7 days", myStats.owWeek, theirStats.owWeek],
-              ["OW ranked games, all time", myStats.owAll, theirStats.owAll],
             ].map(([label, a, b]) => (
               <div key={label} className="contents">
                 <dt className="text-zinc-400">{label}</dt>

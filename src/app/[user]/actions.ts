@@ -94,12 +94,10 @@ export async function saveDailyEntry(
   if (day !== today && day !== addDays(today, -1)) return { error: "You can only edit today or yesterday." };
 
   let steps: number | null;
-  let ow: number | null;
   try {
     steps = parseCount(form.get("steps"), 200_000);
-    ow = parseCount(form.get("ow"), 100);
   } catch {
-    return { error: "Enter whole numbers only." };
+    return { error: "Enter a whole number of steps." };
   }
 
   const existing = await getLog(userId, day);
@@ -109,9 +107,8 @@ export async function saveDailyEntry(
     githubCommits: existing?.githubCommits ?? null,
     leetcodeOk: existing?.leetcodeOk ?? null,
     steps,
-    owRankedGames: ow,
   };
-  await upsertLog(userId, day, { steps, owRankedGames: ow, passed: computePassed(merged) });
+  await upsertLog(userId, day, { steps, passed: computePassed(merged) });
   revalidatePath("/", "layout");
   return { saved: Date.now() };
 }

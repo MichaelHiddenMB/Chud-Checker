@@ -1,6 +1,6 @@
 import type { DailyLog } from "@/db/schema";
 import { addDays, APP_TZ, dayKeyOf, formatDay } from "@/lib/dates";
-import { OW_GOAL, STEP_GOAL } from "@/lib/users";
+import { STEP_GOAL } from "@/lib/users";
 import { MarkIcon, type Mark } from "./MarkIcon";
 
 
@@ -97,18 +97,6 @@ export function Checklist({ row, day, today }: { row: DailyLog | undefined; day:
             style={{ width: `${pct}%` }}
           />
         </div>
-      </Row>
-
-      <Row
-        mark={(row?.owRankedGames ?? 0) >= OW_GOAL ? "ok" : miss}
-        label="Overwatch ranked"
-        rule="At least 1 ranked game every day · entered by hand"
-      >
-        {row?.owRankedGames == null
-          ? "Not entered yet."
-          : row.owRankedGames >= OW_GOAL
-            ? `${row.owRankedGames} game${row.owRankedGames === 1 ? "" : "s"}. Goal hit.`
-            : "0 games so far."}
       </Row>
     </ul>
   );
