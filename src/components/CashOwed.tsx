@@ -5,7 +5,7 @@ import { SettleUpForm } from "./SettleUpForm";
 
 export function CashOwedHeadline({ balance }: { balance: Balance }) {
   const b = describeBalance(balance);
-  if (!b.debtor || !b.creditor) return <span>All square 🤝</span>;
+  if (!b.debtor || !b.creditor) return <span>All square</span>;
   return (
     <span>
       {DISPLAY_NAME[b.debtor]} owes {DISPLAY_NAME[b.creditor]}{" "}
@@ -40,7 +40,7 @@ export function CashOwed({ balance, entries }: { balance: Balance; entries: Ledg
             e.kind === "chud" ? (
               <li key={`c-${e.userId}-${e.date}`} className="flex justify-between py-2">
                 <span>
-                  {formatDay(e.date)}: <b>{DISPLAY_NAME[e.userId]}</b> missed a goal 🤡
+                  {formatDay(e.date)}: <b>{DISPLAY_NAME[e.userId]}</b> missed a goal
                 </span>
                 <span className="shrink-0 text-rose-300">
                   owes {DISPLAY_NAME[otherUser(e.userId)]} {formatCents(e.cents)}

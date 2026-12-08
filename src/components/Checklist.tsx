@@ -1,11 +1,8 @@
 import type { DailyLog } from "@/db/schema";
 import { addDays, APP_TZ, dayKeyOf, formatDay } from "@/lib/dates";
 import { OW_GOAL, STEP_GOAL } from "@/lib/users";
+import { MarkIcon, type Mark } from "./MarkIcon";
 
-type Mark = "ok" | "wait" | "fail";
-
-const MARK_ICON: Record<Mark, string> = { ok: "✅", wait: "⏳", fail: "❌" };
-const MARK_TITLE: Record<Mark, string> = { ok: "Done", wait: "Not done yet", fail: "Missed" };
 
 function Row({
   mark,
@@ -20,9 +17,7 @@ function Row({
 }) {
   return (
     <li className="flex items-start gap-3 py-3">
-      <span className="text-lg leading-6" title={MARK_TITLE[mark]}>
-        {MARK_ICON[mark]}
-      </span>
+      <MarkIcon mark={mark} />
       <div className="min-w-0 flex-1">
         <div className="font-medium text-zinc-100">{label}</div>
         <div className="text-xs text-zinc-500">{rule}</div>

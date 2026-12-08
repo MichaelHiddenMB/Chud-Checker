@@ -7,7 +7,7 @@ Daily accountability for Michael and Sara. Every day (in `America/New_York` time
 - **walk 10,000 steps** (entered by hand),
 - **play at least 1 Overwatch ranked game** (entered by hand).
 
-Missing any goal makes it a **chud day** 🤡, and that person owes the other **$1**. The dashboard keeps a running balance with a "Settle up" button for recording payments.
+Missing any goal makes it a **chud day**, and that person owes the other **$1**. The dashboard keeps a running balance with a "Settle up" button for recording payments.
 
 ## How it works
 

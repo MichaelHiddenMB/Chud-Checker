@@ -7,7 +7,7 @@ export function SettleUpForm({ defaultFrom, defaultDollars }: { defaultFrom: str
   const [state, action, pending] = useActionState(recordPayment, undefined);
   return (
     <details className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
-      <summary className="cursor-pointer select-none font-medium text-zinc-200">💸 Settle up <span className="font-normal text-zinc-500">(record a payment)</span></summary>
+      <summary className="cursor-pointer select-none font-medium text-zinc-200">Settle up <span className="font-normal text-zinc-500">(record a payment)</span></summary>
       <p className="mt-2 text-sm text-zinc-400">
         Pay each other however you like (Venmo, cash, etc.), then record it here so it comes off the balance. This
         doesn&apos;t send any money. It only updates the tally. The amount starts at the full balance, but you can enter
