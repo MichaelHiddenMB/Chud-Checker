@@ -12,6 +12,14 @@ export function EntryForm({ userId, days }: { userId: string; days: EntryDay[] }
 
   return (
     <form action={action} className="space-y-4">
+      <div>
+        <h3 className="font-semibold text-zinc-100">Log your numbers</h3>
+        <p className="text-sm text-zinc-400">
+          Type your total for the whole day (from your phone or watch), not just what you&apos;ve added since last time.
+          You can update it as often as you like.
+          {days.length > 1 && " Forgot yesterday? Switch to Yesterday. It stays editable until it locks in around 6am."}
+        </p>
+      </div>
       {days.length > 1 && (
         <div className="inline-flex rounded-lg bg-zinc-800 p-1 text-sm">
           {days.map((d) => (
@@ -30,7 +38,7 @@ export function EntryForm({ userId, days }: { userId: string; days: EntryDay[] }
       {/* key forces the inputs to reset when switching days */}
       <div key={day.key} className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-sm text-zinc-400">Steps</span>
+          <span className="text-sm text-zinc-400">Total steps</span>
           <input
             name="steps"
             inputMode="numeric"
@@ -40,7 +48,7 @@ export function EntryForm({ userId, days }: { userId: string; days: EntryDay[] }
           />
         </label>
         <label className="block">
-          <span className="text-sm text-zinc-400">OW ranked games</span>
+          <span className="text-sm text-zinc-400">Overwatch ranked games played</span>
           <input
             name="ow"
             inputMode="numeric"
@@ -58,7 +66,7 @@ export function EntryForm({ userId, days }: { userId: string; days: EntryDay[] }
           {pending ? "Saving…" : `Save ${day.label.toLowerCase()}`}
         </button>
         {state?.error && <span className="text-sm text-rose-400">{state.error}</span>}
-        {state?.saved && !state.error && !pending && <span className="text-sm text-emerald-400">Saved</span>}
+        {state?.saved && !state.error && !pending && <span className="text-sm text-emerald-400">Saved. The checklist above is updated.</span>}
       </div>
     </form>
   );

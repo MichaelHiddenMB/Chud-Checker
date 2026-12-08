@@ -4,14 +4,29 @@ import { STEP_GOAL } from "@/lib/users";
 
 type Mark = "ok" | "wait" | "fail";
 
-function Row({ mark, label, detail }: { mark: Mark; label: string; detail: React.ReactNode }) {
-  const icon = mark === "ok" ? "✅" : mark === "fail" ? "❌" : "⏳";
+const MARK_ICON: Record<Mark, string> = { ok: "✅", wait: "⏳", fail: "❌" };
+const MARK_TITLE: Record<Mark, string> = { ok: "Done", wait: "Not done yet", fail: "Missed" };
+
+function Row({
+  mark,
+  label,
+  rule,
+  children,
+}: {
+  mark: Mark | "info";
+  label: string;
+  rule: string;
+  children: React.ReactNode;
+}) {
   return (
-    <li className="flex items-start gap-3 py-2.5">
-      <span className="text-lg leading-6">{icon}</span>
+    <li className="flex items-start gap-3 py-3">
+      <span className="text-lg leading-6" title={mark === "info" ? undefined : MARK_TITLE[mark]}>
+        {mark === "info" ? "🎮" : MARK_ICON[mark]}
+      </span>
       <div className="min-w-0 flex-1">
         <div className="font-medium text-zinc-100">{label}</div>
-        <div className="text-sm text-zinc-400">{detail}</div>
+        <div className="text-xs text-zinc-500">{rule}</div>
+        <div className="mt-1 text-sm text-zinc-300">{children}</div>
       </div>
     </li>
   );
@@ -28,65 +43,72 @@ function formatTime(d: Date) {
   });
 }
 
+const dayName = (key: string, today: string) =>
+  key === today ? "today" : key === addDays(today, 1) ? "tomorrow" : formatDay(key);
+
 export function Checklist({ row, day, today }: { row: DailyLog | undefined; day: string; today: string }) {
   const final = row?.finalized ?? false;
+  const isToday = day === today;
   const miss: Mark = final || day < today ? "fail" : "wait";
 
   const commits = row?.githubCommits;
   const steps = row?.steps;
   const lastAc = row?.leetcodeLastAcAt ?? null;
-  const lcDue = lastAc ? addDays(dayKeyOf(lastAc), 2) : day;
+  const lastAcDay = lastAc ? dayKeyOf(lastAc) : null;
   const pct = Math.min(100, Math.round(((steps ?? 0) / STEP_GOAL) * 100));
+
+  let leetcodeText: string;
+  if (row?.leetcodeOk && lastAc && lastAcDay) {
+    // A solve on day L covers L and L+1, so the next one is needed by the end of L+2.
+    const coveredThrough = addDays(lastAcDay, 1);
+    const due = addDays(lastAcDay, 2);
+    leetcodeText = isToday
+      ? `Solved ${formatTime(lastAc)}. You're covered through ${dayName(coveredThrough, today)}. Solve your next one by the end of ${dayName(due, today)}.`
+      : `Solved ${formatTime(lastAc)}.`;
+  } else if (row?.leetcodeOk === false) {
+    const last = lastAc ? `Last solve was ${formatTime(lastAc)}. ` : "No recent solves found. ";
+    leetcodeText = isToday
+      ? `${last}Nothing yesterday or today, so solve one before midnight or today is a chud day.`
+      : `${last}No solve that day or the day before.`;
+  } else {
+    leetcodeText = "Not checked yet.";
+  }
 
   return (
     <ul className="divide-y divide-zinc-800">
-      <Row
-        mark={(commits ?? 0) > 0 ? "ok" : miss}
-        label="GitHub commit"
-        detail={
-          commits == null
-            ? "Not checked yet"
-            : `${commits} commit${commits === 1 ? "" : "s"} ${day === today ? "today" : "that day"}`
-        }
-      />
-      <Row
-        mark={row?.leetcodeOk ? "ok" : miss}
-        label="LeetCode (every 2 days)"
-        detail={
-          <>
-            {lastAc ? `Last solved ${formatTime(lastAc)}. ` : "No recent solves found. "}
-            {day === today &&
-              (row?.leetcodeOk
-                ? `Next one due by end of ${lcDue === today ? "today" : formatDay(lcDue)}.`
-                : "Solve one by end of today!")}
-          </>
-        }
-      />
-      <Row
-        mark={(steps ?? 0) >= STEP_GOAL ? "ok" : miss}
-        label="10k steps"
-        detail={
-          <div className="mt-1">
-            <div>{steps == null ? "Not entered yet" : `${steps.toLocaleString()} / ${STEP_GOAL.toLocaleString()}`}</div>
-            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
-              <div
-                className={`h-full rounded-full ${pct >= 100 ? "bg-emerald-400" : "bg-amber-400"}`}
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-          </div>
-        }
-      />
-      <li className="flex items-start gap-3 py-2.5">
-        <span className="text-lg leading-6">🎮</span>
-        <div className="flex-1">
-          <div className="font-medium text-zinc-100">Overwatch ranked</div>
-          <div className="text-sm text-zinc-400">
-            {row?.owRankedGames == null ? "Not entered yet" : `${row.owRankedGames} game${row.owRankedGames === 1 ? "" : "s"}`}
-            <span className="text-zinc-600"> · tracked only</span>
-          </div>
+      <Row mark={(commits ?? 0) > 0 ? "ok" : miss} label="GitHub commit" rule="At least 1 commit every day · checked automatically">
+        {commits == null
+          ? "Not checked yet."
+          : commits > 0
+            ? `${commits} commit${commits === 1 ? "" : "s"} found ${isToday ? "today" : "that day"}.`
+            : `No commits found ${isToday ? "yet today" : "that day"}.`}
+      </Row>
+
+      <Row mark={row?.leetcodeOk ? "ok" : miss} label="LeetCode" rule="At least 1 solved problem every 2 days · checked automatically">
+        {leetcodeText}
+      </Row>
+
+      <Row mark={(steps ?? 0) >= STEP_GOAL ? "ok" : miss} label="Steps" rule="At least 10,000 every day · entered by hand">
+        <div>
+          {steps == null
+            ? "Not entered yet."
+            : steps >= STEP_GOAL
+              ? `${steps.toLocaleString()} steps. Goal hit.`
+              : `${steps.toLocaleString()} of ${STEP_GOAL.toLocaleString()}. ${(STEP_GOAL - steps).toLocaleString()} to go.`}
         </div>
-      </li>
+        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div
+            className={`h-full rounded-full ${pct >= 100 ? "bg-emerald-400" : "bg-amber-400"}`}
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </Row>
+
+      <Row mark="info" label="Overwatch ranked games" rule="Just tracked, not a goal · entered by hand">
+        {row?.owRankedGames == null
+          ? "Not entered yet."
+          : `${row.owRankedGames} game${row.owRankedGames === 1 ? "" : "s"}.`}
+      </Row>
     </ul>
   );
 }

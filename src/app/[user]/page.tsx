@@ -5,7 +5,8 @@ import { CashOwed } from "@/components/CashOwed";
 import { Checklist } from "@/components/Checklist";
 import { EntryForm, type EntryDay } from "@/components/EntryForm";
 import { HistoryGrid } from "@/components/HistoryGrid";
-import { StatusBadge } from "@/components/StatusBadge";
+import { Rules } from "@/components/Rules";
+import { StatusBadge, StatusExplainer } from "@/components/StatusBadge";
 import { addDays, dayRange, formatDay, todayKey } from "@/lib/dates";
 import { getDayView, getLog, getUser, trackingStartDay } from "@/lib/evaluate";
 import { getLedger } from "@/lib/ledger";
@@ -53,21 +54,30 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
         </div>
         <div className="flex items-center gap-2 text-sm">
           <form action={refreshNow.bind(null, id)}>
-            <button className="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-300 hover:bg-zinc-800">↻ Recheck</button>
+            <button
+              title="GitHub and LeetCode are rechecked automatically every 5 minutes when you load the page. This forces a recheck now."
+              className="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-300 hover:bg-zinc-800"
+            >
+              ↻ Recheck GitHub &amp; LeetCode now
+            </button>
           </form>
           <Link href={`/${id}/setup`} className="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-300 hover:bg-zinc-800">
-            Edit setup
+            Change usernames
           </Link>
         </div>
       </header>
 
       {errors.length > 0 && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
-          Some checks failed, so the last known values are shown: {errors.join("; ")}
+          Couldn&apos;t reach {[...new Set(errors.map((e) => e.split(":")[0]))].join(" and ")} just now, so the last known results are
+          shown. It&apos;ll try again in a few minutes.
         </div>
       )}
 
-      <Card title={`Today · ${formatDay(today)}`} right={<StatusBadge status={mine.status} big />}>
+      <Rules />
+
+      <Card title={`Your day · ${formatDay(today)}`} right={<StatusBadge status={mine.status} big />}>
+        <StatusExplainer status={mine.status} />
         <Checklist row={mine.row} day={today} today={today} />
         <div className="mt-5 border-t border-zinc-800 pt-5">
           <EntryForm userId={id} days={entryDays} />
@@ -75,7 +85,7 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
       </Card>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Card title={`${DISPLAY_NAME[otherId]} today`} right={<StatusBadge status={theirs.status} />}>
+        <Card title={`${DISPLAY_NAME[otherId]}'s day`} right={<StatusBadge status={theirs.status} />}>
           {other.setupCompletedAt ? (
             <Checklist row={theirs.row} day={today} today={today} />
           ) : (
@@ -89,11 +99,11 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
             <dd className="text-right font-semibold">{DISPLAY_NAME[id]}</dd>
             <dd className="text-right font-semibold">{DISPLAY_NAME[otherId]}</dd>
             {[
-              ["Current streak", myStats.streak.current, theirStats.streak.current],
-              ["Longest streak", myStats.streak.longest, theirStats.streak.longest],
-              ["Chud days", myStats.chudDays, theirStats.chudDays],
-              ["OW ranked (7 days)", myStats.owWeek, theirStats.owWeek],
-              ["OW ranked (all time)", myStats.owAll, theirStats.owAll],
+              ["Clean days in a row", myStats.streak.current, theirStats.streak.current],
+              ["Best clean streak", myStats.streak.longest, theirStats.streak.longest],
+              ["Total chud days", myStats.chudDays, theirStats.chudDays],
+              ["OW ranked games, last 7 days", myStats.owWeek, theirStats.owWeek],
+              ["OW ranked games, all time", myStats.owAll, theirStats.owAll],
             ].map(([label, a, b]) => (
               <div key={label} className="contents">
                 <dt className="text-zinc-400">{label}</dt>
@@ -102,10 +112,13 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
               </div>
             ))}
           </dl>
+          <p className="mt-3 text-xs text-zinc-500">
+            Streaks only count locked-in days, so today gets added tomorrow morning.
+          </p>
         </Card>
       </div>
 
-      <Card title="Cash owed">
+      <Card title="Who owes who">
         <CashOwed balance={ledger.balance} entries={ledger.entries} />
       </Card>
 

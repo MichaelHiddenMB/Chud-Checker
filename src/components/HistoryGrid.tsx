@@ -10,14 +10,14 @@ const COLOR: Record<DayStatus, string> = {
 };
 
 const LEGEND: { status: DayStatus; label: string; help: string }[] = [
-  { status: "pass", label: "Clean", help: "Every goal was met: a commit, LeetCode in the last 2 days, and 10k steps." },
-  { status: "chud", label: "Chud", help: "Missed at least one goal. That person owes the other $1." },
+  { status: "pass", label: "Clean", help: "All three goals done (commit, 10k steps, LeetCode within 2 days)." },
+  { status: "chud", label: "Chud", help: "Missed at least one goal. Owes the other person $1." },
   {
     status: "pending",
-    label: "Open",
-    help: "Not locked in yet and goals not met so far: today, yesterday before the ~6am check, or a day a check couldn't reach GitHub/LeetCode (it retries).",
+    label: "Not final yet",
+    help: "Goals not all done yet and the day isn't locked in. This is usually today, or yesterday before the ~6am lock-in. If GitHub/LeetCode couldn't be reached, it stays this color and gets retried the next morning.",
   },
-  { status: "untracked", label: "Not tracked", help: "Before setup was finished. Tracking starts the day after setup." },
+  { status: "untracked", label: "Not tracked", help: "Before setup. Tracking starts the day after you finish setup." },
 ];
 
 const LABEL = Object.fromEntries(LEGEND.map((l) => [l.status, l.label])) as Record<DayStatus, string>;
@@ -31,6 +31,7 @@ export type HistoryRow = {
 export function HistoryGrid({ days, rows }: { days: string[]; rows: HistoryRow[] }) {
   return (
     <div className="space-y-3">
+      <p className="text-sm text-zinc-400">Each square is one day, oldest on the left and today on the right. Hover or tap and hold a square to see its date.</p>
       {rows.map((r) => (
         <div key={r.name}>
           <div className="mb-1.5 text-sm text-zinc-400">{r.name}</div>

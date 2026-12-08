@@ -27,7 +27,11 @@ export default async function Home() {
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-10 px-4 py-12">
       <div className="text-center">
         <h1 className="text-5xl font-black tracking-tight sm:text-6xl">Chud Checker</h1>
-        <p className="mt-3 text-zinc-400">Commit daily. LeetCode every 2 days. 10k steps. Or pay up.</p>
+        <p className="mx-auto mt-3 max-w-md text-zinc-400">
+          Every day: 1 GitHub commit, 10,000 steps, and a LeetCode problem at least every 2 days. Miss one and you owe
+          the other person $1.
+        </p>
+        <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-zinc-500">Who are you?</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -40,7 +44,13 @@ export default async function Home() {
             >
               <div className="text-3xl font-bold">{DISPLAY_NAME[c.id].toLowerCase()}</div>
               <div className="mt-4">
-                {c.setup ? <StatusBadge status={c.status} /> : <span className="text-sm text-zinc-500">Needs setup →</span>}
+                {c.setup ? (
+                  <span className="flex items-center gap-2 text-xs text-zinc-500">
+                    Today: <StatusBadge status={c.status} />
+                  </span>
+                ) : (
+                  <span className="text-sm text-zinc-500">First time? Set up your accounts →</span>
+                )}
               </div>
               {who === c.id && <div className="mt-3 text-xs text-zinc-500">last used here</div>}
             </button>
