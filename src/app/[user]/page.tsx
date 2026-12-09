@@ -3,12 +3,11 @@ import { notFound, redirect } from "next/navigation";
 import { Card } from "@/components/Card";
 import { CashOwed } from "@/components/CashOwed";
 import { Checklist } from "@/components/Checklist";
-import { EntryForm, type EntryDay } from "@/components/EntryForm";
 import { HistoryGrid } from "@/components/HistoryGrid";
 import { Rules } from "@/components/Rules";
 import { StatusBadge, StatusExplainer } from "@/components/StatusBadge";
 import { addDays, dayRange, formatDay, todayKey } from "@/lib/dates";
-import { getDayView, getLog, getUser, trackingStartDay } from "@/lib/evaluate";
+import { getDayView, getUser, trackingStartDay } from "@/lib/evaluate";
 import { getLedger } from "@/lib/ledger";
 import { getUserStats } from "@/lib/stats";
 import { DISPLAY_NAME, isUserId, otherUser } from "@/lib/users";
@@ -24,23 +23,14 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
   if (!me.setupCompletedAt) redirect(`/${id}/setup`);
 
   const today = todayKey();
-  const yesterday = addDays(today, -1);
 
-  const [mine, theirs, yRow, ledger, myStats, theirStats] = await Promise.all([
+  const [mine, theirs, ledger, myStats, theirStats] = await Promise.all([
     getDayView(me, today),
     getDayView(other, today),
-    getLog(id, yesterday),
     getLedger(15),
     getUserStats(id),
     getUserStats(otherId),
   ]);
-
-  const entryDays: EntryDay[] = [
-    { key: today, label: "Today", steps: mine.row?.steps ?? null },
-  ];
-  if (!yRow?.finalized) {
-    entryDays.push({ key: yesterday, label: "Yesterday", steps: yRow?.steps ?? null });
-  }
 
   const historyDays = dayRange(addDays(today, -29), today);
   const errors = [...mine.errors, ...theirs.errors];
@@ -79,9 +69,6 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
       <Card title={`Your day · ${formatDay(today)}`} right={<StatusBadge status={mine.status} big />}>
         <StatusExplainer status={mine.status} />
         <Checklist row={mine.row} day={today} today={today} />
-        <div className="mt-5 border-t border-zinc-800 pt-5">
-          <EntryForm userId={id} days={entryDays} />
-        </div>
       </Card>
 
       <div className="grid gap-5 sm:grid-cols-2">

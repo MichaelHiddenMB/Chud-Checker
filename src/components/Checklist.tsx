@@ -1,6 +1,5 @@
 import type { DailyLog } from "@/db/schema";
 import { addDays, APP_TZ, dayKeyOf, formatDay } from "@/lib/dates";
-import { STEP_GOAL } from "@/lib/users";
 import { MarkIcon, type Mark } from "./MarkIcon";
 
 
@@ -47,10 +46,8 @@ export function Checklist({ row, day, today }: { row: DailyLog | undefined; day:
   const miss: Mark = final || day < today ? "fail" : "wait";
 
   const commits = row?.githubCommits;
-  const steps = row?.steps;
   const lastAc = row?.leetcodeLastAcAt ?? null;
   const lastAcDay = lastAc ? dayKeyOf(lastAc) : null;
-  const pct = Math.min(100, Math.round(((steps ?? 0) / STEP_GOAL) * 100));
 
   let leetcodeText: string;
   if (row?.leetcodeOk && lastAc && lastAcDay) {
@@ -83,21 +80,6 @@ export function Checklist({ row, day, today }: { row: DailyLog | undefined; day:
         {leetcodeText}
       </Row>
 
-      <Row mark={(steps ?? 0) >= STEP_GOAL ? "ok" : miss} label="Steps" rule="At least 10,000 every day · entered by hand">
-        <div>
-          {steps == null
-            ? "Not entered yet."
-            : steps >= STEP_GOAL
-              ? `${steps.toLocaleString()} steps. Goal hit.`
-              : `${steps.toLocaleString()} of ${STEP_GOAL.toLocaleString()}. ${(STEP_GOAL - steps).toLocaleString()} to go.`}
-        </div>
-        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
-          <div
-            className={`h-full rounded-full ${pct >= 100 ? "bg-emerald-400" : "bg-amber-400"}`}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      </Row>
     </ul>
   );
 }

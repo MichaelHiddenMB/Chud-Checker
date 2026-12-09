@@ -24,7 +24,6 @@ export const dailyLogs = pgTable(
       .notNull()
       .references(() => users.id),
     date: date("date", { mode: "string" }).notNull(), // YYYY-MM-DD in APP_TZ
-    steps: integer("steps"),
     githubCommits: integer("github_commits"),
     leetcodeLastAcAt: timestamp("leetcode_last_ac_at", { withTimezone: true }),
     leetcodeOk: boolean("leetcode_ok"),

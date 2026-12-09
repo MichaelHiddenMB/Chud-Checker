@@ -15,6 +15,13 @@
       "when": 1796703710792,
       "tag": "0001_dazzling_mulholland_black",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796791676208,
+      "tag": "0002_funny_hedge_knight",
+      "breakpoints": true
     }
   ]
 }

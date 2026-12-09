@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
-import { addDays, todayKey } from "@/lib/dates";
-import { computePassed, getLog, getUser, refreshDay, upsertLog } from "@/lib/evaluate";
+import { todayKey } from "@/lib/dates";
+import { getUser, refreshDay } from "@/lib/evaluate";
 import { validateGithubUser } from "@/lib/github";
 import { validateLeetcodeUser } from "@/lib/leetcode";
 import { isUserId, otherUser, type UserId } from "@/lib/users";
@@ -74,43 +74,6 @@ export async function saveSetup(
   await refreshDay(await getUser(userId), todayKey(), { force: true });
   revalidatePath("/", "layout");
   redirect(`/${userId}`);
-}
-
-function parseCount(v: FormDataEntryValue | null, max: number): number | null {
-  if (v === null || String(v).trim() === "") return null;
-  const n = Number(String(v).replace(/,/g, ""));
-  if (!Number.isInteger(n) || n < 0 || n > max) throw new Error("Invalid number");
-  return n;
-}
-
-export async function saveDailyEntry(
-  id: string,
-  _prev: { error?: string; saved?: number } | undefined,
-  form: FormData,
-): Promise<{ error?: string; saved?: number }> {
-  const userId = assertUser(id);
-  const day = String(form.get("day"));
-  const today = todayKey();
-  if (day !== today && day !== addDays(today, -1)) return { error: "You can only edit today or yesterday." };
-
-  let steps: number | null;
-  try {
-    steps = parseCount(form.get("steps"), 200_000);
-  } catch {
-    return { error: "Enter a whole number of steps." };
-  }
-
-  const existing = await getLog(userId, day);
-  if (existing?.finalized) return { error: "That day is already locked in." };
-
-  const merged = {
-    githubCommits: existing?.githubCommits ?? null,
-    leetcodeOk: existing?.leetcodeOk ?? null,
-    steps,
-  };
-  await upsertLog(userId, day, { steps, passed: computePassed(merged) });
-  revalidatePath("/", "layout");
-  return { saved: Date.now() };
 }
 
 export async function refreshNow(id: string) {

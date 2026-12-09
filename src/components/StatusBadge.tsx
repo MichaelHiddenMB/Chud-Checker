@@ -13,7 +13,7 @@ const STYLES: Record<DayStatus, { label: string; cls: string; explain: string }>
   pass: {
     label: "Clean",
     cls: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
-    explain: "All three goals are done. You're safe for today.",
+    explain: "Both goals are done. You're safe for today.",
   },
   pending: {
     label: "Not done yet",

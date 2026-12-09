@@ -14,7 +14,6 @@ export const DISPLAY_NAME: Record<UserId, string> = {
   sara: "Sara",
 };
 
-export const STEP_GOAL = 10_000;
 export const CHUD_FINE_CENTS = 100;
 
 /** Nothing counts (no chud days, no fines) before this day. */

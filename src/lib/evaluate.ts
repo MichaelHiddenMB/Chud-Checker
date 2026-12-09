@@ -4,14 +4,14 @@ import type { DailyLog, User } from "@/db/schema";
 import { addDays, dayBounds, dayKeyOf, dayRange, todayKey } from "./dates";
 import { getCommitCount } from "./github";
 import { getRecentAcceptedTimes, leetcodeStatusForDay } from "./leetcode";
-import { STEP_GOAL, TALLY_START, type UserId } from "./users";
+import { TALLY_START, type UserId } from "./users";
 
 export type DayStatus = "pass" | "pending" | "chud" | "untracked";
 
-type Checkable = Pick<DailyLog, "githubCommits" | "leetcodeOk" | "steps">;
+type Checkable = Pick<DailyLog, "githubCommits" | "leetcodeOk">;
 
 export function computePassed(r: Checkable): boolean {
-  return (r.githubCommits ?? 0) > 0 && r.leetcodeOk === true && (r.steps ?? 0) >= STEP_GOAL;
+  return (r.githubCommits ?? 0) > 0 && r.leetcodeOk === true;
 }
 
 export function statusOf(row: DailyLog | undefined): DayStatus {
@@ -107,7 +107,6 @@ export async function refreshDay(
   const merged: Checkable = {
     githubCommits: githubCommits ?? existing?.githubCommits ?? null,
     leetcodeOk: leetcode?.ok ?? existing?.leetcodeOk ?? null,
-    steps: existing?.steps ?? null,
   };
   const row = await upsertLog(userId, day, {
     githubCommits: merged.githubCommits,
@@ -141,7 +140,6 @@ export async function finalizeDay(
   const values: Checkable = {
     githubCommits,
     leetcodeOk: leetcode.ok,
-    steps: existing?.steps ?? null,
   };
   const passed = computePassed(values);
   await upsertLog(userId, day, {

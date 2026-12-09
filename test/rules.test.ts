@@ -60,18 +60,16 @@ describe("leetcode rolling 2-day window", () => {
 });
 
 describe("passed / status", () => {
-  const base = { githubCommits: 1, leetcodeOk: true, steps: 10_000 };
-  it("needs all three", () => {
+  const base = { githubCommits: 1, leetcodeOk: true };
+  it("needs both", () => {
     expect(computePassed(base)).toBe(true);
     expect(computePassed({ ...base, githubCommits: 0 })).toBe(false);
     expect(computePassed({ ...base, leetcodeOk: false })).toBe(false);
-    expect(computePassed({ ...base, steps: 9_999 })).toBe(false);
-    expect(computePassed({ ...base, steps: null })).toBe(false);
-    expect(computePassed({ githubCommits: null, leetcodeOk: null, steps: null })).toBe(false);
+    expect(computePassed({ githubCommits: null, leetcodeOk: null })).toBe(false);
   });
   it("open days are pending until met; finalized days are pass/chud", () => {
     const row = (p: Partial<DailyLog>) => ({ ...base, finalized: false, passed: null, ...p }) as DailyLog;
-    expect(statusOf(row({ steps: 5 }))).toBe("pending");
+    expect(statusOf(row({ githubCommits: 0 }))).toBe("pending");
     expect(statusOf(row({}))).toBe("pass");
     expect(statusOf(row({ finalized: true, passed: false }))).toBe("chud");
     expect(statusOf(row({ finalized: true, passed: true }))).toBe("pass");

@@ -11,7 +11,7 @@ const COLOR: Record<DayStatus, string> = {
 };
 
 const LEGEND: { status: DayStatus; label: string; help: string }[] = [
-  { status: "pass", label: "Clean", help: "All three goals done (commit, 10k steps, LeetCode within 2 days)." },
+  { status: "pass", label: "Clean", help: "Both goals done (commit, LeetCode within 2 days)." },
   { status: "chud", label: "Chud", help: "Missed at least one goal. Owes the other person $1." },
   {
     status: "pending",

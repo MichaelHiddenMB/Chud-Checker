@@ -9,18 +9,18 @@ export function Rules() {
       </summary>
       <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-zinc-300 marker:text-zinc-500">
         <li>
-          <b>Every day you need all three:</b> at least 1 GitHub commit, at least 10,000 steps, and a solved LeetCode
-          problem within the last 2 days (today or yesterday).
+          <b>Every day you need both:</b> at least 1 GitHub commit and a solved LeetCode problem within the last 2 days
+          (today or yesterday).
         </li>
         <li>
-          <b>GitHub and LeetCode are checked automatically.</b> Steps you type in yourself.
+          <b>Both are checked automatically.</b> There&apos;s nothing to enter by hand.
         </li>
         <li>
-          <b>Miss any of the three and it&apos;s a chud day:</b> you owe the other person $1.
+          <b>Miss either one and it&apos;s a chud day:</b> you owe the other person $1.
         </li>
         <li>
-          <b>Days are judged on Eastern time and lock in the next morning (~6am).</b> Until then you can still enter
-          yesterday&apos;s steps. Once a day locks in, it&apos;s final.
+          <b>Days are judged on Eastern time and lock in the next morning (~6am).</b> Once a day locks in, it&apos;s
+          final.
         </li>
         <li>
           <b>The tally starts {formatDay(TALLY_START)}.</b> Nothing before then counts toward chud days or money.
