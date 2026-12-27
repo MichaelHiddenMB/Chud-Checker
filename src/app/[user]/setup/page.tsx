@@ -21,7 +21,7 @@ export default async function SetupPage({ params }: { params: Promise<{ user: st
           {user.setupCompletedAt ? "Edit setup" : `Welcome, ${DISPLAY_NAME[id]}`}
         </h1>
         <p className="mt-2 text-zinc-400">
-          Link your accounts so we can check your daily commit and your LeetCode every two days. Tracking (and the $1 fines) start on {formatDay(TALLY_START)}, or the day after you finish setup if that&apos;s
+          Link your accounts so we can check your daily commit and your LeetCode every two days. Tracking (and the $1 fines) start on {formatDay(TALLY_START)}, or the day you finish setup if that&apos;s
           later.
         </p>
       </div>

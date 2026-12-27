@@ -1,6 +1,7 @@
 /** Day keys are "YYYY-MM-DD" strings for a calendar day in APP_TZ. */
 
-export const APP_TZ = process.env.APP_TZ || "America/New_York";
+/** Days run midnight to midnight Colorado time. */
+export const APP_TZ = "America/Denver";
 
 function parts(d: Date, tz: string) {
   const fmt = new Intl.DateTimeFormat("en-US", {

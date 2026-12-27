@@ -60,7 +60,7 @@ export function Checklist({ row, day, today }: { row: DailyLog | undefined; day:
   } else if (row?.leetcodeOk === false) {
     const last = lastAc ? `Last solve was ${formatTime(lastAc)}. ` : "No recent solves found. ";
     leetcodeText = isToday
-      ? `${last}Nothing yesterday or today, so solve one before midnight or today is a chud day.`
+      ? `${last}Nothing yesterday or today, so solve one before midnight Colorado time or today is a chud day.`
       : `${last}No solve that day or the day before.`;
   } else {
     leetcodeText = "Not checked yet.";

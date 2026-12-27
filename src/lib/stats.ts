@@ -1,8 +1,8 @@
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, gte } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import type { DailyLog } from "@/db/schema";
 import { addDays } from "./dates";
-import type { UserId } from "./users";
+import { TALLY_START, type UserId } from "./users";
 
 export function streaks(rows: Pick<DailyLog, "date" | "finalized" | "passed">[]) {
   const done = rows.filter((r) => r.finalized).sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -24,7 +24,7 @@ export async function getUserStats(userId: UserId) {
   const rows = await db
     .select()
     .from(schema.dailyLogs)
-    .where(eq(schema.dailyLogs.userId, userId))
+    .where(and(eq(schema.dailyLogs.userId, userId), gte(schema.dailyLogs.date, TALLY_START)))
     .orderBy(asc(schema.dailyLogs.date));
 
   let chudDays = 0;

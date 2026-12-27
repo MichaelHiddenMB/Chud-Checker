@@ -16,9 +16,9 @@ const LEGEND: { status: DayStatus; label: string; help: string }[] = [
   {
     status: "pending",
     label: "Not final yet",
-    help: "Goals not all done yet and the day isn't locked in. This is usually today, or yesterday before the ~6am lock-in. If GitHub/LeetCode couldn't be reached, it stays this color and gets retried the next morning.",
+    help: "Goals not all done yet and the day isn't locked in. This is usually today, or yesterday before the ~3–4am lock-in. If GitHub/LeetCode couldn't be reached, it stays this color and gets retried the next morning.",
   },
-  { status: "untracked", label: "Not tracked", help: `Before the tally started (${formatDay(TALLY_START)}, or the day after setup if later).` },
+  { status: "untracked", label: "Not tracked", help: `Before the tally started (${formatDay(TALLY_START)}, or the day of setup if later).` },
 ];
 
 const LABEL = Object.fromEntries(LEGEND.map((l) => [l.status, l.label])) as Record<DayStatus, string>;

@@ -8,5 +8,4 @@ export default defineConfig({
       "server-only": path.resolve(import.meta.dirname, "test/empty.ts"),
     },
   },
-  test: { env: { APP_TZ: "America/New_York" } },
 });

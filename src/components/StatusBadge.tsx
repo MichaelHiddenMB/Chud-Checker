@@ -18,7 +18,7 @@ const STYLES: Record<DayStatus, { label: string; cls: string; explain: string }>
   pending: {
     label: "Not done yet",
     cls: "bg-amber-500/15 text-amber-300 ring-amber-500/30",
-    explain: "At least one goal isn't done yet. Finish everything below before midnight or it's a chud day ($1).",
+    explain: "At least one goal isn't done yet. Finish everything below before midnight Colorado time or it's a chud day ($1).",
   },
   chud: {
     label: "Chud",
@@ -28,7 +28,7 @@ const STYLES: Record<DayStatus, { label: string; cls: string; explain: string }>
   untracked: {
     label: "Not counting yet",
     cls: "bg-zinc-500/15 text-zinc-300 ring-zinc-500/30",
-    explain: `The tally starts ${formatDay(TALLY_START)} (or the day after you finish setup, if that's later). Nothing today counts, so use it as a practice run.`,
+    explain: `The tally starts ${formatDay(TALLY_START)} (or the day you finish setup, if that's later). Nothing today counts, so use it as a practice run.`,
   },
 };
 

@@ -17,4 +17,4 @@ export const DISPLAY_NAME: Record<UserId, string> = {
 export const CHUD_FINE_CENTS = 100;
 
 /** Nothing counts (no chud days, no fines) before this day. */
-export const TALLY_START = "2026-12-21";
+export const TALLY_START = "2026-12-27";

@@ -6,26 +6,26 @@ import { computeBalance, describeBalance, formatCents } from "@/lib/ledger";
 import { streaks } from "@/lib/stats";
 import type { DailyLog, User } from "@/db/schema";
 
-describe("dates (America/New_York)", () => {
-  it("normal day bounds are 24h at -5h in winter", () => {
+describe("dates (America/Denver)", () => {
+  it("normal day bounds are 24h at -7h in winter", () => {
     const { start, end } = dayBounds("2026-12-07");
-    expect(start.toISOString()).toBe("2026-12-07T05:00:00.000Z");
-    expect(end.toISOString()).toBe("2026-12-08T05:00:00.000Z");
+    expect(start.toISOString()).toBe("2026-12-07T07:00:00.000Z");
+    expect(end.toISOString()).toBe("2026-12-08T07:00:00.000Z");
   });
-  it("summer uses -4h", () => {
-    expect(dayBounds("2026-07-04").start.toISOString()).toBe("2026-07-04T04:00:00.000Z");
+  it("summer uses -6h", () => {
+    expect(dayBounds("2026-07-04").start.toISOString()).toBe("2026-07-04T06:00:00.000Z");
   });
   it("spring-forward day is 23h, fall-back day is 25h", () => {
     const spring = dayBounds("2026-03-08");
-    expect(spring.start.toISOString()).toBe("2026-03-08T05:00:00.000Z");
+    expect(spring.start.toISOString()).toBe("2026-03-08T07:00:00.000Z");
     expect((spring.end.getTime() - spring.start.getTime()) / 3.6e6).toBe(23);
     const fall = dayBounds("2026-11-01");
-    expect(fall.start.toISOString()).toBe("2026-11-01T04:00:00.000Z");
+    expect(fall.start.toISOString()).toBe("2026-11-01T06:00:00.000Z");
     expect((fall.end.getTime() - fall.start.getTime()) / 3.6e6).toBe(25);
   });
-  it("dayKeyOf uses ET, not UTC", () => {
-    expect(dayKeyOf(new Date("2026-12-08T03:00:00Z"))).toBe("2026-12-07");
-    expect(dayKeyOf(new Date("2026-12-08T05:00:00Z"))).toBe("2026-12-08");
+  it("dayKeyOf uses Colorado time, not UTC", () => {
+    expect(dayKeyOf(new Date("2026-12-08T06:59:59Z"))).toBe("2026-12-07");
+    expect(dayKeyOf(new Date("2026-12-08T07:00:00Z"))).toBe("2026-12-08");
   });
   it("addDays / dayRange cross month and year", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
@@ -37,24 +37,24 @@ describe("dates (America/New_York)", () => {
 describe("leetcode rolling 2-day window", () => {
   const at = (iso: string) => new Date(iso).getTime();
   it("passes with a solve on the same day or the day before", () => {
-    const t = [at("2026-12-06T23:30:00-05:00")];
+    const t = [at("2026-12-06T23:30:00-07:00")];
     expect(leetcodeStatusForDay(t, "2026-12-06").ok).toBe(true);
     expect(leetcodeStatusForDay(t, "2026-12-07").ok).toBe(true);
     expect(leetcodeStatusForDay(t, "2026-12-08").ok).toBe(false);
   });
   it("ignores solves after the day being judged", () => {
-    const t = [at("2026-12-08T09:00:00-05:00")];
+    const t = [at("2026-12-08T09:00:00-07:00")];
     const r = leetcodeStatusForDay(t, "2026-12-07");
     expect(r.ok).toBe(false);
     expect(r.lastAcAt).toBeNull();
   });
-  it("late-night ET solve counts for the ET day, not the UTC day", () => {
-    // 11pm ET on Dec 5 is Dec 6 in UTC; it should not cover Dec 7.
-    const t = [at("2026-12-05T23:00:00-05:00")];
+  it("late-night Colorado solve counts for the Colorado day, not the UTC day", () => {
+    // 11pm in Colorado on Dec 5 is Dec 6 in UTC; it should not cover Dec 7.
+    const t = [at("2026-12-05T23:00:00-07:00")];
     expect(leetcodeStatusForDay(t, "2026-12-07").ok).toBe(false);
   });
   it("reports the latest solve", () => {
-    const t = [at("2026-12-01T10:00:00-05:00"), at("2026-12-03T10:00:00-05:00")];
+    const t = [at("2026-12-01T10:00:00-07:00"), at("2026-12-03T10:00:00-07:00")];
     expect(leetcodeStatusForDay(t, "2026-12-07").lastAcAt).toBe(t[1]);
   });
 });
@@ -132,14 +132,17 @@ describe("streaks", () => {
 
 describe("tally start", () => {
   const user = (setupCompletedAt: Date | null) => ({ setupCompletedAt }) as User;
-  it("nothing counts before Dec 21 even if set up earlier", () => {
-    expect(trackingStartDay(user(new Date("2026-12-07T20:00:00-05:00")))).toBe("2026-12-21");
+  it("nothing counts before Dec 27 even if set up earlier", () => {
+    expect(trackingStartDay(user(new Date("2026-12-07T20:00:00-07:00")))).toBe("2026-12-27");
   });
-  it("setup on Dec 20 still starts Dec 21", () => {
-    expect(trackingStartDay(user(new Date("2026-12-20T23:00:00-05:00")))).toBe("2026-12-21");
+  it("setup on Dec 26 still starts Dec 27", () => {
+    expect(trackingStartDay(user(new Date("2026-12-26T23:00:00-07:00")))).toBe("2026-12-27");
   });
-  it("setup after Dec 21 starts the next day", () => {
-    expect(trackingStartDay(user(new Date("2026-12-25T10:00:00-05:00")))).toBe("2026-12-26");
+  it("setup after Dec 27 starts that same day", () => {
+    expect(trackingStartDay(user(new Date("2026-12-29T10:00:00-07:00")))).toBe("2026-12-29");
+  });
+  it("setup on Dec 27 counts Dec 27", () => {
+    expect(trackingStartDay(user(new Date("2026-12-27T23:00:00-07:00")))).toBe("2026-12-27");
   });
   it("no setup means no tracking", () => {
     expect(trackingStartDay(user(null))).toBeNull();

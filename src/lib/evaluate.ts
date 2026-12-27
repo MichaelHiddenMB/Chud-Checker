@@ -20,11 +20,11 @@ export function statusOf(row: DailyLog | undefined): DayStatus {
   return computePassed(row) ? "pass" : "pending";
 }
 
-/** Tracking (and fines) start on TALLY_START, or the day after setup if that's later. */
+/** Tracking (and fines) start on TALLY_START, or on the day of setup if that's later. */
 export function trackingStartDay(user: User): string | null {
   if (!user.setupCompletedAt) return null;
-  const dayAfterSetup = addDays(dayKeyOf(user.setupCompletedAt), 1);
-  return dayAfterSetup > TALLY_START ? dayAfterSetup : TALLY_START;
+  const setupDay = dayKeyOf(user.setupCompletedAt);
+  return setupDay > TALLY_START ? setupDay : TALLY_START;
 }
 
 export async function getUser(id: UserId): Promise<User> {

@@ -19,7 +19,7 @@ export function Rules() {
           <b>Miss either one and it&apos;s a chud day:</b> you owe the other person $1.
         </li>
         <li>
-          <b>Days are judged on Eastern time and lock in the next morning (~6am).</b> Once a day locks in, it&apos;s
+          <b>Days end at midnight Colorado time and lock in early the next morning (~3–4am).</b> Once a day locks in, it&apos;s
           final.
         </li>
         <li>

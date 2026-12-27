@@ -1,6 +1,7 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gte } from "drizzle-orm";
 import { getDb, schema } from "@/db";
-import { CHUD_FINE_CENTS, type UserId } from "./users";
+import { startOfDay } from "./dates";
+import { CHUD_FINE_CENTS, TALLY_START, type UserId } from "./users";
 
 export type LedgerEntry =
   | { kind: "chud"; userId: UserId; date: string; cents: number; sortKey: string }
@@ -54,15 +55,26 @@ export function formatCents(cents: number): string {
   return cents < 0 ? `-${s}` : s;
 }
 
+/** Only fines and payments since TALLY_START count; older rows stay in the database. */
 export async function getLedger(limit = 20): Promise<{ balance: Balance; entries: LedgerEntry[] }> {
   const db = await getDb();
   const [chudRows, paymentRows] = await Promise.all([
     db
       .select({ userId: schema.dailyLogs.userId, date: schema.dailyLogs.date })
       .from(schema.dailyLogs)
-      .where(and(eq(schema.dailyLogs.finalized, true), eq(schema.dailyLogs.passed, false)))
+      .where(
+        and(
+          eq(schema.dailyLogs.finalized, true),
+          eq(schema.dailyLogs.passed, false),
+          gte(schema.dailyLogs.date, TALLY_START),
+        ),
+      )
       .orderBy(desc(schema.dailyLogs.date)),
-    db.select().from(schema.payments).orderBy(desc(schema.payments.createdAt)),
+    db
+      .select()
+      .from(schema.payments)
+      .where(gte(schema.payments.createdAt, startOfDay(TALLY_START)))
+      .orderBy(desc(schema.payments.createdAt)),
   ]);
 
   const chud = chudRows as { userId: UserId; date: string }[];
