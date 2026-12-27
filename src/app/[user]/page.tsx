@@ -33,7 +33,7 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
   ]);
 
   const historyDays = dayRange(addDays(today, -29), today);
-  const errors = [...mine.errors, ...theirs.errors];
+  const errors = [...new Set([...mine.errors, ...theirs.errors])];
 
   return (
     <main className="mx-auto max-w-3xl space-y-5 px-4 py-8">
@@ -61,6 +61,7 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
           Couldn&apos;t reach {[...new Set(errors.map((e) => e.split(":")[0]))].join(" and ")} just now, so the last known results are
           shown. It&apos;ll try again in a few minutes.
+          <div className="mt-1 text-xs text-amber-200/70">{errors.join(" · ")}</div>
         </div>
       )}
 

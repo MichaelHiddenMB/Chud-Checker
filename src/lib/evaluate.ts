@@ -82,6 +82,8 @@ async function runExternalChecks(user: User, day: string) {
   if (lc.status === "fulfilled") leetcode = leetcodeStatusForDay(lc.value, day);
   else errors.push(`LeetCode: ${(lc.reason as Error).message}`);
 
+  for (const e of errors) console.error(`[check] ${user.id} ${day} ${e}`);
+
   return { githubCommits, leetcode, errors };
 }
 

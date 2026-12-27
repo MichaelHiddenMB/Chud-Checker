@@ -34,6 +34,7 @@ export async function checkGithub(username: string): Promise<CheckResult> {
     const u = await validateGithubUser(name);
     return u ? { ok: true, username: u.login, avatarUrl: u.avatarUrl } : { ok: false, error: "No GitHub user with that name." };
   } catch (e) {
+    console.error("[setup] GitHub:", e);
     return { ok: false, error: `Couldn't reach GitHub: ${(e as Error).message}` };
   }
 }
@@ -45,6 +46,7 @@ export async function checkLeetcode(username: string): Promise<CheckResult> {
     const u = await validateLeetcodeUser(name);
     return u ? { ok: true, username: u } : { ok: false, error: "No LeetCode user with that name." };
   } catch (e) {
+    console.error("[setup] LeetCode:", e);
     return { ok: false, error: `Couldn't reach LeetCode: ${(e as Error).message}` };
   }
 }
