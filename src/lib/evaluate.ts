@@ -83,6 +83,9 @@ async function runExternalChecks(user: User, day: string) {
   else errors.push(`LeetCode: ${(lc.reason as Error).message}`);
 
   for (const e of errors) console.error(`[check] ${user.id} ${day} ${e}`);
+  if (!errors.length) {
+    console.log(`[check] ${user.id} ${day} ok: commits=${githubCommits} leetcode=${leetcode?.ok}`);
+  }
 
   return { githubCommits, leetcode, errors };
 }
@@ -119,7 +122,8 @@ export async function refreshDay(
         : new Date(leetcode.lastAcAt)
       : (existing?.leetcodeLastAcAt ?? null),
     passed: computePassed(merged),
-    checkedAt: new Date(),
+    // A failed check doesn't count as fresh, so the next page load retries it and shows the error.
+    checkedAt: errors.length ? null : new Date(),
   });
   return { row, errors };
 }

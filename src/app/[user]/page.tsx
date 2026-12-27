@@ -6,7 +6,7 @@ import { Checklist } from "@/components/Checklist";
 import { HistoryGrid } from "@/components/HistoryGrid";
 import { Rules } from "@/components/Rules";
 import { StatusBadge, StatusExplainer } from "@/components/StatusBadge";
-import { addDays, dayRange, formatDay, todayKey } from "@/lib/dates";
+import { addDays, APP_TZ, dayRange, formatDay, todayKey } from "@/lib/dates";
 import { getDayView, getUser, trackingStartDay } from "@/lib/evaluate";
 import { getLedger } from "@/lib/ledger";
 import { getUserStats } from "@/lib/stats";
@@ -60,9 +60,21 @@ export default async function Dashboard({ params }: { params: Promise<{ user: st
       {errors.length > 0 && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
           Couldn&apos;t reach {[...new Set(errors.map((e) => e.split(":")[0]))].join(" and ")} just now, so the last known results are
-          shown. It&apos;ll try again in a few minutes.
+          shown. Reload the page to try again.
           <div className="mt-1 text-xs text-amber-200/70">{errors.join(" · ")}</div>
         </div>
+      )}
+
+      {mine.row?.checkedAt && (
+        <p className="text-right text-xs text-zinc-500">
+          Last checked{" "}
+          {mine.row.checkedAt.toLocaleTimeString("en-US", {
+            timeZone: APP_TZ,
+            hour: "numeric",
+            minute: "2-digit",
+            second: "2-digit",
+          })}
+        </p>
       )}
 
       <Rules />
