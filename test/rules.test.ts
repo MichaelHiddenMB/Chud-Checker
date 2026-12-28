@@ -132,17 +132,17 @@ describe("streaks", () => {
 
 describe("tally start", () => {
   const user = (setupCompletedAt: Date | null) => ({ setupCompletedAt }) as User;
-  it("nothing counts before Dec 27 even if set up earlier", () => {
-    expect(trackingStartDay(user(new Date("2026-12-07T20:00:00-07:00")))).toBe("2026-12-27");
+  it("nothing counts before Dec 28 even if set up earlier", () => {
+    expect(trackingStartDay(user(new Date("2026-12-07T20:00:00-07:00")))).toBe("2026-12-28");
   });
-  it("setup on Dec 26 still starts Dec 27", () => {
-    expect(trackingStartDay(user(new Date("2026-12-26T23:00:00-07:00")))).toBe("2026-12-27");
+  it("setup on Dec 27 still starts Dec 28", () => {
+    expect(trackingStartDay(user(new Date("2026-12-27T23:00:00-07:00")))).toBe("2026-12-28");
   });
-  it("setup after Dec 27 starts that same day", () => {
+  it("setup after Dec 28 starts that same day", () => {
     expect(trackingStartDay(user(new Date("2026-12-29T10:00:00-07:00")))).toBe("2026-12-29");
   });
-  it("setup on Dec 27 counts Dec 27", () => {
-    expect(trackingStartDay(user(new Date("2026-12-27T23:00:00-07:00")))).toBe("2026-12-27");
+  it("setup on Dec 28 counts Dec 28", () => {
+    expect(trackingStartDay(user(new Date("2026-12-28T23:00:00-07:00")))).toBe("2026-12-28");
   });
   it("no setup means no tracking", () => {
     expect(trackingStartDay(user(null))).toBeNull();
